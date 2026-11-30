@@ -2,20 +2,29 @@
 
 **Bioinformatics Engineer · Graduate Student Researcher · Biotechnologist**
 
-Tokyo, Japan 🇯🇵 · From Indonesia 🇮🇩 · Microbiome, genomics & health data systems · Open to collaboration and part-time projects
+Tokyo, Japan 🇯🇵 · From Indonesia 🇮🇩 · Protein representation learning, microbiome & genomics · Open to collaboration and part-time projects
 
 ---
 
 I work at the intersection of **bioinformatics, software engineering, and applied biology**, building systems that turn biological data into decisions.
 
-I'm a Master's student in the Integrated Doctoral Education Program (International Graduate Program A) at the **Institute of Science Tokyo** (formerly Tokyo Tech), in the Laboratory of Genome Informatics, funded by the **MEXT Scholarship**. Before that, I spent two years as a Bioinformatics Engineer at [Regene Genomics](https://regene.ai), and I graduated Cum Laude (GPA 3.86) in Biology from Universitas Gadjah Mada.
+I'm a Master's student in the Integrated Doctoral Education Program (International Graduate Program A) at the **Institute of Science Tokyo** (formerly Tokyo Tech), in the Laboratory of Genome Informatics, funded by the **MEXT Scholarship**, where my current work explores protein representation learning for microbial enzyme function. Before that, I spent two years as a Bioinformatics Engineer at [Regene Genomics](https://regene.ai), and I graduated Cum Laude (GPA 3.86) in Biology from Universitas Gadjah Mada.
 
 My focus areas:
 
+- 🧪 **Protein language models for enzyme function**: whether frozen PLM embeddings carry functional signal beyond sequence homology, benchmarked on gut bacterial pangenomes
 - 🦠 **Computational microbiome & metagenomics**: cross-cohort biomarker validation, explainable machine learning, strain-level and functional analysis
 - 🧬 **Precision genomics & nutrition**: polygenic risk score pipelines, GWAS analysis, genomic testing APIs
 - 🏥 **Health information systems**: multi-tenant electronic medical record platforms with international medical coding standards (ICD-10, LOINC, KFA)
 - 🌿 **Microalgae bioinformatics & sustainability**: strain characterisation, growth kinetics modelling, IoT-based monitoring systems
+
+---
+
+## 🔭 Current Research
+
+**Do protein language model embeddings know what an enzyme does?** An exploratory project I'm running in the Laboratory of Genome Informatics asks whether frozen ESM-2 embeddings carry a functional prior — signal about enzyme function that survives once sequence homology is taken away. The design pairs accessory gene families from bacterial pangenomes, removes every homologous pair using profile and transitive searches, and asks what the embedding geometry still predicts about EC classification. Pre-registered, with family-level permutation nulls and bootstrap confidence intervals.
+
+Institute of Science Tokyo. *Repository private pending supervisor review.*
 
 ---
 
@@ -36,9 +45,10 @@ My focus areas:
 ## 🧰 Technical Stack
 
 - **Languages** Python · Go (Gin / Fiber) · Bash · R
-- **Bioinformatics** PLINK · PRSice-2 · LDpred-2 · Lassosum · NUPACK · Benchling · GATK · curatedMetagenomicData
+- **Bioinformatics** MMseqs2 · PLINK · PRSice-2 · LDpred-2 · Lassosum · NUPACK · Benchling · GATK · curatedMetagenomicData
+- **Protein & sequence ML** ESM-2 · PyTorch · embedding analysis and probing
 - **Data & ML** Scikit-learn · SHAP · Statsmodels · Pandas · NumPy · TensorFlow · Streamlit
-- **Infrastructure** Docker · Drone CI · GitHub Actions · Docker Swarm · MongoDB · MySQL · Flask · REST API
+- **Infrastructure** Docker · Slurm / HPC · Drone CI · GitHub Actions · Docker Swarm · MongoDB · MySQL · Flask · REST API
 - **Health Data Standards** ICD-10 · ICD-9-CM · LOINC · KFA (Satu Sehat / Kemenkes)
 - **Lab** DNA isolation & electrophoresis · PCR · Microalgae cultivation and characterisation
 
