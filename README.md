@@ -33,6 +33,9 @@ Institute of Science Tokyo. *Repository private pending supervisor review.*
 ### Microbiome & Machine Learning
 - **[microbiome-xai](https://github.com/synmutanX/microbiome-xai)**: a tested Python toolkit that checks whether a gut microbiome biomarker holds up across populations, with leakage-free cross-validation, cross-cohort transfer, out-of-fold SHAP explanations and confounder checks. Case studies show a type 2 diabetes signature that fails to transfer between Sweden and China (partly driven by metformin), and a liver cirrhosis signature (AUROC 0.92) that recovers the original study's oral-bacteria finding.
 
+### Precision Genomics
+- **[nf-prs](https://github.com/synmutanX/nf-prs)**: a reproducible Nextflow pipeline for polygenic risk scores that reports performance per ancestry rather than a single pooled metric, making portability loss across populations visible.
+
 ### Original Research & Engineering
 - **[microalgae_growth_kinetics_model](https://github.com/synmutanX/microalgae_growth_kinetics_model)**: Python implementation of kinetic models (Monod, Logistic, Gompertz) for microalgae growth. Used in my undergraduate thesis on *Euglena* sp. from wastewater treatment plants.
 - **[kinetic_modeling_of_LIRA-toehold-switch_expression_system_EcN](https://github.com/synmutanX/kinetic_modeling_of_LIRA-toehold-switch_expression_system_EcN)**: in silico modelling of LIRA (Loop-Initiated RNA Activator) toehold-switch response to miRNA biomarkers, developed as part of iGEM 2023.
