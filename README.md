@@ -2,7 +2,7 @@
 
 **Bioinformatics Engineer · Graduate Student Researcher · Biotechnologist**
 
-Tokyo, Japan 🇯🇵 · From Indonesia 🇮🇩 · Protein representation learning, microbiome & genomics · Open to collaboration and part-time projects
+Tokyo, Japan 🇯🇵 · From Indonesia 🇮🇩 · Protein representation learning, single-cell & microbiome, agent evaluation · Open to collaboration and part-time projects
 
 ---
 
@@ -13,6 +13,7 @@ I'm a Master's student in the Integrated Doctoral Education Program (Internation
 My focus areas:
 
 - 🧪 **Protein language models for enzyme function**: whether frozen PLM embeddings carry functional signal beyond sequence homology, benchmarked on gut bacterial pangenomes
+- 🤖 **Agent evaluation**: measuring whether an LLM agent's answers are supported by the evidence it actually retrieved, with scoring rules declared before they are implemented and validated against hand labels
 - 🦠 **Computational microbiome & metagenomics**: cross-cohort biomarker validation, explainable machine learning, strain-level and functional analysis
 - 🧬 **Precision genomics & nutrition**: polygenic risk score pipelines, GWAS analysis, genomic testing APIs
 - 🏥 **Health information systems**: multi-tenant electronic medical record platforms with international medical coding standards (ICD-10, LOINC, KFA)
@@ -30,11 +31,18 @@ Institute of Science Tokyo. *Repository private pending supervisor review.*
 
 ## 🔬 Selected Work
 
+### AI Agents & Evaluation
+- **[target-evidence-audit](https://github.com/synmutanX/target-evidence-audit)**: claim-level evidence auditing for a drug-target agent over a pinned Open Targets snapshot. Reports correctness, claim coverage and evidence support together, against a no-tools control and an unhelpful-prompt control. Hand-labelled samples caught the scorer, and then the auditor, measuring themselves rather than the agent; the full revision sequence from 14.76% to 72.86% is reported with every rule declared before it was implemented. Includes a FastAPI service where each claim shows the snapshot records it cites and its audit status.
+- **[algalife-pbr](https://github.com/synmutanX/algalife-pbr)**: photobioreactor modelling and control, built with an agentic coding workflow under a written specification and a 34-task checklist, with 593 tests.
+
+### Single-cell Transcriptomics
+- **[sc-shared-programs](https://github.com/synmutanX/sc-shared-programs)**: shared versus dataset-specific gene programs across pancreas datasets from CELLxGENE Census. The matching method was selected on simulated data with known ground truth, frozen, then run once on real data: cell-identity correspondence validated 18/18, program-level matching not validated and reported as such.
+
 ### Microbiome & Machine Learning
-- **[microbiome-xai](https://github.com/synmutanX/microbiome-xai)**: a tested Python toolkit that checks whether a gut microbiome biomarker holds up across populations, with leakage-free cross-validation, cross-cohort transfer, out-of-fold SHAP explanations and confounder checks. Case studies show a type 2 diabetes signature that fails to transfer between Sweden and China (partly driven by metformin), and a liver cirrhosis signature (AUROC 0.92) that recovers the original study's oral-bacteria finding.
+- **[microbiome-xai](https://github.com/synmutanX/microbiome-xai)**: a tested Python toolkit that checks whether a gut microbiome biomarker holds up across populations, with leakage-free cross-validation, cross-cohort transfer, out-of-fold SHAP explanations and confounder checks. Case studies show a type 2 diabetes signature that fails to transfer between Sweden and China (within-cohort AUROC 0.75 and 0.67 falling to 0.48 and 0.53 across cohorts, partly driven by metformin), and a liver cirrhosis signature (AUROC 0.92, 95% CI 0.86–0.97) that recovers the original study's oral-bacteria finding. **[Live demo →](https://microbiome-xai.streamlit.app/)**
 
 ### Precision Genomics
-- **[nf-prs](https://github.com/synmutanX/nf-prs)**: a reproducible Nextflow pipeline for polygenic risk scores that reports performance per ancestry rather than a single pooled metric, making portability loss across populations visible.
+- **[nf-prs](https://github.com/synmutanX/nf-prs)**: a reproducible Nextflow pipeline for polygenic risk scores, running clumping-and-thresholding (PLINK) and PRS-CS side by side with held-out evaluation overall and per population, so portability loss across ancestries is visible rather than hidden in a pooled metric. One pinned Docker image with conda and Apptainer profiles, a deterministic simulated dataset that runs the whole pipeline in about a minute, CI executing the entire pipeline on every push, and a real-data demonstration scoring all 2,504 1000 Genomes samples.
 
 ### Original Research & Engineering
 - **[microalgae_growth_kinetics_model](https://github.com/synmutanX/microalgae_growth_kinetics_model)**: Python implementation of kinetic models (Monod, Logistic, Gompertz) for microalgae growth. Used in my undergraduate thesis on *Euglena* sp. from wastewater treatment plants.
@@ -48,8 +56,9 @@ Institute of Science Tokyo. *Repository private pending supervisor review.*
 ## 🧰 Technical Stack
 
 - **Languages** Python · Go (Gin / Fiber) · Bash · R
-- **Bioinformatics** MMseqs2 · PLINK · PRSice-2 · LDpred-2 · Lassosum · NUPACK · Benchling · GATK · curatedMetagenomicData
+- **Bioinformatics** MMseqs2 · PLINK · PRSice-2 · LDpred-2 · Lassosum · Nextflow · Scanpy · CELLxGENE Census · NUPACK · Benchling · GATK · curatedMetagenomicData
 - **Protein & sequence ML** ESM-2 · PyTorch · embedding analysis and probing
+- **Agents & evaluation** Model Context Protocol (MCP) · FastAPI · Claude Code · Oh My Pi · pytest · ruff
 - **Data & ML** Scikit-learn · SHAP · Statsmodels · Pandas · NumPy · TensorFlow · Streamlit
 - **Infrastructure** Docker · Slurm / HPC · Drone CI · GitHub Actions · Docker Swarm · MongoDB · MySQL · Flask · REST API
 - **Health Data Standards** ICD-10 · ICD-9-CM · LOINC · KFA (Satu Sehat / Kemenkes)
@@ -70,8 +79,8 @@ Institute of Science Tokyo. *Repository private pending supervisor review.*
 
 ## 📖 Publications
 
-- *Characterization of Lipids, Pigments, and Growth Kinetics of Euglena sp. Isolated from Sewage and Rice Field*, **Malaysian Journal of Microbiology** (under revision)
-- *Effect of Red and Blue Light on Lipid, Protein, Carbohydrate, and Pigment Contents of Navicula sp.*, **Makara Journal of Science** (2023, published)
+- *Effect of Red and Blue Light on Lipid, Protein, Carbohydrate, and Pigment Contents of Navicula sp.*, **Makara Journal of Science** 29(3), Article 11 (2025). **First author.**
+- *Characterization of Lipids, Pigments, and Growth Kinetics of Euglena sp. Isolated from Sewage and Rice Field*, **Malaysian Journal of Microbiology** (accepted December 2026, in press). Third author; led the data analysis.
 
 ---
 
